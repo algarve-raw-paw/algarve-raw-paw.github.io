@@ -249,7 +249,7 @@
     mBox.appendChild(okB); mod.appendChild(mBox); root.appendChild(mod);
   }
 
-  function buildOrder(wrap, d) {
+    function buildOrder(wrap, d) {
     var inpCss = "width:100%;box-sizing:border-box;padding:9px 11px;border-radius:9px;border:1px solid #CFC6B4;font-size:14px;background:#fff;";
     var inpCss = "width:100%;box-sizing:border-box;padding:10px 11px;border-radius:9px;border:1.5px solid #B8AE9B;font-size:15px;font-weight:600;background:#fff;color:#1E2421;-webkit-text-fill-color:#1E2421;accent-color:#234733;";
 var lblCss = "display:block;font-size:12.5px;font-weight:700;color:#234733;margin:10px 0 4px;";
