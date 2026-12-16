@@ -96,7 +96,7 @@
         ["barf", "BARF Complete Meal", "€5.80/kg (12 kg+: €5.40/kg) • Complete meal"]
       ],
       h4: "4. Pickup or Delivery",
-      ref: "Reference point for all distances is the Portimão Racetrack (Autódromo Internacional do Algarve).",
+      ref: "Order deadline for Wednesday/Thursday delivery is Monday, 12:00 PM. You will receive your exact time window Monday afternoon via Telegram/WhatsApp. Reference point for distances is the Portimão Racetrack (Autódromo Internacional do Algarve).",
       fnd: "Quick Check: Enter your town or campsite",
       zn: "Select Handover / Delivery Zone",
       zones: [
@@ -118,7 +118,8 @@
       ad: "Delivery Address / Campsite / Note *",
       s1: "Total Weight:", s2: "Products:", s3: "Delivery Fee:", s4: "Total Amount:",
       subBtn: "Send Binding Weekly Order via Email",
-      cc: "❄️ Storage & Cold Chain Note: Remove film before thawing, thaw in refrigerator, and use within max. 48 hours (manufacturer guideline). In case of unforeseen supplier transport or vehicle issues, we will notify you immediately and refund or credit any payments made.",
+            cc: "⏰ After Ordering: Orders placed by Monday, 12:00 PM are scheduled for Wednesday/Thursday. We will send your exact handover time window Monday afternoon via Telegram or WhatsApp. • ❄️ Storage & Cold Chain Note: Remove film before thawing, thaw in refrigerator, and use within max. 48 hours (manufacturer guideline). In case of unforeseen supplier transport or vehicle issues, we will notify you immediately and refund or credit any payments made.",
+
      qrt: "Share & Scan App Link",
       csBadge: "COMING SOON",
       csTitle: "🌿 Algarve Herbal Blends & Natural Care & Protection",
