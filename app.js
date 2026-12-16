@@ -38,7 +38,7 @@
         ["barf", "BARF Komplett-Menü", "5,80 €/kg (ab 12 kg: 5,40 €/kg) • Alleinfutter"]
       ],
       h4: "4. Abholung oder Lieferung",
-      ref: "Referenzpunkt für alle Entfernungen ist die Rennstrecke Portimão (Autódromo Internacional do Algarve).",
+      ref: "Bestellschluss für die Lieferung am Mittwoch/Donnerstag ist Montag, 12:00 Uhr. Dein genaues Zeitfenster erhältst du Montagnachmittag per Telegram/WhatsApp. Referenzpunkt für Entfernungen ist die Rennstrecke Portimão (Autódromo Internacional do Algarve).",
       fnd: "Schnell-Check: Deinen Ort oder Stellplatz eingeben",
       zn: "Übergabe- / Lieferzone auswählen",
       zones: [
@@ -60,7 +60,8 @@
       ad: "Lieferadresse / Stellplatz / Notiz *",
       s1: "Gesamtgewicht:", s2: "Warenwert:", s3: "Lieferpauschale:", s4: "Gesamtbetrag:",
       subBtn: "Verbindliche Wochenbestellung per E-Mail senden",
-      cc: "❄️ Hinweis zu Lagerung & Kühlkette: Folie vor dem Auftauen entfernen, im Kühlschrank auftauen und innerhalb von max. 48 Stunden verbrauchen (Herstellervorgabe). Bei unvorhersehbaren Transport- oder Fahrzeugausfällen des Herstellers informieren wir umgehend und erstatten oder verrechnen bereits gezahlte Beträge.",
+            cc: "⏰ Ablauf nach Bestellung: Bestellungen bis Montag, 12:00 Uhr werden für Mittwoch/Donnerstag eingeplant. Dein genaues Übergabe-Zeitfenster schicken wir dir Montagnachmittag per Telegram oder WhatsApp. • ❄️ Lagerung & Kühlkette: Folie vor dem Auftauen entfernen, im Kühlschrank auftauen und innerhalb von max. 48 Stunden verbrauchen (Herstellervorgabe). Bei unvorhersehbaren Transport- oder Fahrzeugausfällen des Herstellers informieren wir umgehend und erstatten oder verrechnen bereits gezahlte Beträge.",
+
     qrt: "App-Link teilen & scannen",
             csBadge: "BALD BEI UNS",
       csTitle: "🌿 Algarve-Kräuter & Natürliche Pflege & Schutz",
