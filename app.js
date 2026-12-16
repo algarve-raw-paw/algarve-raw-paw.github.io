@@ -171,8 +171,11 @@
   }
   function build() {
     var d = T[lang];
-    var root = document.getElementById("app");
+        var root = document.getElementById("app");
     root.innerHTML = "";
+    var st = document.createElement("style");
+    st.textContent = "select, input, textarea, button { color: #1E2421; font-family: inherit; } select:focus, input:focus, textarea:focus { outline: 2px solid #234733; border-color: #234733; }";
+    root.appendChild(st);
 
     var hdr = el("div", "background:#234733;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center;");
     var brd = el("div");
