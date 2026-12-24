@@ -13,7 +13,7 @@
 
   var T = {
     de: {
-      sub: "Natürliche Rohfütterung • Algarve",
+      sub: "Natürliche Rohfütterung",
       tb1: "1. Unsere Philosophie",
       tb2: "2. Rations-Check & Bestellung",
       cta: "Jetzt Rations-Check & Wochenbestellung starten →",
@@ -71,7 +71,7 @@
       csRowTag: "Bald bei uns"
     },
     en: {
-      sub: "Natural Raw Feeding • Algarve",
+      sub: "Natural Raw Feeding",
       tb1: "1. Our Philosophy",
       tb2: "2. Ration Check & Order",
       cta: "Start Ration Check & Weekly Order Now →",
