@@ -102,8 +102,8 @@
       zones: [
         ["silves", "Pickup Meeting Point Silves (Wednesday • from 1 kg • €0.00)"],
         ["track", "Pickup near Portimão Racetrack (Wednesday • from 1 kg • €0.00)"],
-        ["z1a", "Delivery Zone 1A (up to 10 km from Racetrack: Mexilhoeira Grande, Alvor, Portimão North, Odiáxere) – Wednesday"],
-        ["z1b", "Delivery Zone 1B (10–20 km from Racetrack: Lagos, Portimão South, Lagoa, Carvoeiro, Silves, Monchique) – Wednesday"],
+        ["z1a", "Delivery Zone 1A (up to 10 km from Racetrack: Mexilhoeira Grande, Portimão North, Odiáxere) – Wednesday"],
+        ["z1b", "Delivery Zone 1B (10–20 km from Racetrack: Lagos, Portimão South, Alvor, Lagoa, Carvoeiro, Silves, Monchique) – Wednesday"],
         ["west", "Group Tour WEST (>20 km from Racetrack: Praia da Luz, Burgau, Sagres, Aljezur) – Wednesday"],
         ["east", "Group Tour EAST (>20 km from Racetrack: Albufeira, Vilamoura, Quarteira, Loulé, Almancil) – Thursday"],
         ["other", "Other location (distance from Portimão Racetrack will be checked)"]
