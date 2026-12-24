@@ -68,8 +68,18 @@
       csText: "Saisonale Wild- und Gartenkräutermischungen aus eigenem Anbau (auch 100 % katzenverträglich) sowie handgefertigte Schutz- und Pflegeprodukte aus natürlichen und ökologischen Zutaten.",
       csRowTit: "🌿 Algarve-Kräuter & Natürliche Pflege & Schutz",
       csRowSub: "Saisonale Kräutermischungen & handgefertigte Pflegeprodukte",
-      csRowTag: "Bald bei uns"
-    },
+      csRowTag: "Bald bei uns",
+      benTitle: "Rohfütterung (BARF) für Hund und Katze in 6 Punkten",
+      benItems: [
+        ["1. Hohe Verdaulichkeit:", "Unverarbeitete tierische Proteine und Fette werden im Magen-Darm-Trakt direkt aufgeschlossen, sodass weniger unverdauliche Reste anfallen – das reduziert Kotvolumen, Absatzhäufigkeit und Gasbildung."],
+        ["2. Volle Zutatenkontrolle:", "Jede Komponente landet einzeln im Napf, ganz ohne Konservierungsstoffe, Geschmacksverstärker oder versteckte Getreidefüllstoffe; bei Ausschlussdiäten lässt sich gezielt eine einzelne Proteinquelle füttern."],
+        ["3. Erscheinungsbild und Fell:", "Essenzielle Aminosäuren aus Muskelfleisch sowie Omega-3-Fettsäuren aus hochwertigen Ölen fördern eine intakte Hautbarriere, dichtes, glänzendes Fell, weniger Körper- und Maulgeruch sowie den Erhalt schlanker Muskelmasse."],
+        ["4. Vitalität und Stoffwechsel:", "Der geringe Anteil schnell verfügbarer Kohlenhydrate hält den Blutzuckerspiegel gleichmäßig, begünstigt niedrige Triglyzeridwerte und fördert eine auf Protein- und Fettverdauung ausgerichtete Darmflora."],
+        ["5. Mentale Verfassung und Fressspaß:", "Der natürliche Geruch und die Struktur frischen Fleisches wecken den Appetit und sorgen – je nach Sorte und Schnitt – für artgerechte Beschäftigung beim Fressen."],
+        ["6. Knochen und Bindegewebe:", "Rohe Knochenanteile liefern Calcium, Phosphor und Spurenelemente im natürlichen Verbund für die Knochenmineralisierung, während Knorpel, Sehnen und Haut Kollagen, Glucosamin und Chondroitin für Gelenke und Bindegewebe beisteuern."]
+      ],
+      benNote: "Fleisch allein ist nicht alles: Für eine ausgewogene BARF-Ration gehören neben Fleisch, Innereien und Knochenanteilen je nach Tierart auch Kräuter, Obst und Gemüse (für Hunde deutlich mehr als für Katzen) sowie bei Bedarf gezielte Nahrungsergänzungsmittel, Öle oder Taurin (insbesondere für Katzen) in den Napf."
+      },
     en: {
       sub: "Natural Raw Feeding",
       tb1: "1. Our Philosophy",
@@ -126,8 +136,18 @@
       csText: "Seasonal wild and home-grown herbal blends (including 100% feline-safe formulas) plus handcrafted protection and care products made from natural and organic ingredients.",
       csRowTit: "🌿 Algarve Herbal Blends & Natural Care & Protection",
       csRowSub: "Seasonal herbal blends & handcrafted organic care products",
-      csRowTag: "Coming Soon"
-    }
+      csRowTag: "Coming Soon",
+      benTitle: "Raw Feeding (BARF) for Dogs and Cats in 6 Points",
+  benItems: [
+        ["1. High digestibility:", "Unprocessed animal proteins and fats are broken down directly in the digestive tract, leaving fewer indigestible residues and reducing stool volume, frequency, and gas."],
+        ["2. Full ingredient control:", "Every ingredient goes into the bowl individually without preservatives, flavor enhancers, or hidden grain fillers, making it easy to feed a single protein source for elimination diets."],
+        ["3. Appearance and coat:", "Essential amino acids from muscle meat and omega-3 fatty acids from high-quality oils support a healthy skin barrier, a dense, glossy coat, less body and mouth odor, and lean muscle mass."],
+        ["4. Vitality and metabolism:", "Keeping fast-digesting carbohydrates low helps maintain steady blood sugar, supports favorable blood triglyceride levels, and fosters a gut microbiome adapted to digesting protein and fat."],
+        ["5. Mental state and mealtime engagement:", "The natural scent and texture of fresh meat stimulate appetite and provide species-appropriate mealtime enrichment depending on the cut and grind."],
+        ["6. Bones and connective tissue:", "Raw bone content supplies naturally paired calcium, phosphorus, and trace minerals for bone mineralization, while cartilage, tendons, and skin contribute collagen, glucosamine, and chondroitin for joints and connective tissue."]
+      ],
+      benNote: "Meat alone isn't everything: A properly balanced BARF diet includes meat, organs, and bone content plus, depending on the species, herbs, fruit, and vegetables (far more for dogs than for cats) and targeted supplements as needed such as chlorella, kelp meal, oils, or taurine (especially for cats)."
+        }
 };
   var AGES = {
     dog: [
@@ -232,6 +252,16 @@
       csBody.appendChild(el("div", "font-size:12px;color:#5C6660;line-height:1.4;", d.csText));
       csCard.appendChild(csImg); csCard.appendChild(csBody);
       wrap.appendChild(csCard);
+      var benCard = el("div", "background:#fff;border-radius:14px;padding:14px;border:1px solid #E2D9C8;margin-top:12px;box-shadow:0 3px 10px rgba(0,0,0,0.04);");
+      benCard.appendChild(el("div", "font-weight:700;font-size:14.5px;color:#234733;margin-bottom:8px;", d.benTitle));
+      for (var bi = 0; bi < d.benItems.length; bi++) {
+        var bRow = el("div", "font-size:12px;color:#1E2421;line-height:1.45;" + (bi < d.benItems.length - 1 ? "margin-bottom:6px;" : ""));
+        bRow.appendChild(el("strong", "color:#234733;", d.benItems[bi][0] + " "));
+        bRow.appendChild(document.createTextNode(d.benItems[bi][1]));
+        benCard.appendChild(bRow);
+      }
+      benCard.appendChild(el("div", "font-size:11.5px;color:#5C6660;line-height:1.45;margin-top:8px;padding-top:8px;border-top:1px solid #EFEAE0;", d.benNote));
+      wrap.appendChild(benCard);
     } else {
       buildOrder(wrap, d);
     }
