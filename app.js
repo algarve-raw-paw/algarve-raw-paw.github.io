@@ -10,7 +10,16 @@
   var lang = (navigator.language && navigator.language.toLowerCase().indexOf("de") === 0) ? "de" : "en";
   var qty = { hp: 0, mix: 0, beef: 0, barf: 0 };
   var tab = "p1";
-
+var srcTag = "direkt";
+  try {
+    var sp = new URLSearchParams(window.location.search).get("src");
+    if (sp) {
+      srcTag = sp.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32) || "direkt";
+      sessionStorage.setItem("arp_src", srcTag);
+    } else {
+      srcTag = sessionStorage.getItem("arp_src") || "direkt";
+    }
+  } catch (e) {}
   var T = {
     de: {
       sub: "Natürliche Rohfütterung",
@@ -580,7 +589,7 @@ wBox.style.display = "none";
         + (sCst.value === "new" ? "- Neukunden / New Customers: Kurze Messenger-Bestätigung ('OK') am Montag bis 11:30 Uhr erforderlich.\n" : "")
         + (sZn.value === "other" ? "- Sonstiger Ort / Other Location: Lieferkosten werden vorab per Messenger anhand Standort-Pin geprüft.\n" : "")
         + "- Kühlkette / Cold Chain: Folie vor dem Auftauen entfernen, im Kühlschrank auftauen & innerhalb 48h verbrauchen.\n";
-      var bd = "ALGARVE RAW & PAW - Bestellübersicht / Order Summary\n----------------------------------------\nName: " + iNm.value.trim() + "\nMessenger (" + sCh.value + "): " + iPh.value.trim() + "\nE-Mail: " + iEm.value.trim() + "\nAdresse/Stellplatz: " + iAd.value.trim() + twnInfo + "\nStatus: " + sCst.options[sCst.selectedIndex].text + "\nZahlungsart: " + sPay.options[sPay.selectedIndex].text + "\nLieferung/Abholung: " + sZn.options[sZn.selectedIndex].text + "\n\nSorten / Varieties:\n- RAW Huhn + Pute: " + qty.hp + " kg\n- RAW Mix (Huhn+Pute+Fisch): " + qty.mix + " kg\n- RAW Rind pur: " + qty.beef + " kg\n- BARF Komplett-Menü: " + qty.barf + " kg\n\nGesamtgewicht / Total Weight: " + vKg.textContent + "\nGesamtbetrag / Total: " + vTt.textContent + notes;
+      var bd = "ALGARVE RAW & PAW - Bestellübersicht / Order Summary\n----------------------------------------\nQuelle / Source: " + srcTag + "\nName: " + iNm.value.trim() + "\nMessenger (" + sCh.value + "): " + iPh.value.trim() + "\nE-Mail: " + iEm.value.trim() + "\nAdresse/Stellplatz: " + iAd.value.trim() + twnInfo + "\nStatus: " + sCst.options[sCst.selectedIndex].text + "\nZahlungsart: " + sPay.options[sPay.selectedIndex].text + "\nLieferung/Abholung: " + sZn.options[sZn.selectedIndex].text + "\n\nSorten / Varieties:\n- RAW Huhn + Pute: " + qty.hp + " kg\n- RAW Mix (Huhn+Pute+Fisch): " + qty.mix + " kg\n- RAW Rind pur: " + qty.beef + " kg\n- BARF Komplett-Menü: " + qty.barf + " kg\n\nGesamtgewicht / Total Weight: " + vKg.textContent + "\nGesamtbetrag / Total: " + vTt.textContent + notes;
       var emTo = "arp.nutrition" + "@" + "gmail." + "com";
       window.location.href = "mail" + "to:" + emTo + "?subject=" + encodeURIComponent(sb) + "&body=" + encodeURIComponent(bd);
     };
