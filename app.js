@@ -488,7 +488,7 @@ var srcTag = "direkt";
     sCh.appendChild(oTg); sCh.appendChild(oWa); mc1.appendChild(sCh);
 
     var mc2 = el("div");
-    var lPh = el("label", lblCss, "Telegram @Name oder Nr. *");
+    var lPh = el("label", lblCss, (lang === "de") ? "Telegram @Name oder Nr. *" : "Telegram @User or No. *");
     var iPh = el("input", inpCss); iPh.placeholder = "@Username / +49...";
     mc2.appendChild(lPh); mc2.appendChild(iPh); g3.appendChild(mc1); g3.appendChild(mc2); c5.appendChild(g3);
 
@@ -571,10 +571,10 @@ wBox.style.display = "none";
           ? "Zahlung per Krypto bei Übergabe: Du scannst unsere Wallet-Adresse bequem vor Ort bei der Übergabe zum aktuellen Euro-Gegenwert."
           : "Payment by Crypto on Handover: You simply scan our wallet address upon handover at the current Euro equivalent.");
       }
-      if (nw) {
+            if (nw) {
         info.push((lang === "de")
-          ? "⚠️ Hinweis für Neukunden (Zahlung bei Übergabe): Möglich bei Abholung am Sammelpunkt oder im 20-km-Kerngebiet (bis max. 12 kg) nach kurzer Telegram/WhatsApp-Rückbestätigung („OK“) am Montagvormittag bis 11:30 Uhr."
-          : "⚠️ Note for New Customers (Pay on Handover): Available for meeting point pickup or within the 20 km core area (up to 12 kg) after a quick Telegram/WhatsApp confirmation ('OK') on Monday morning by 11:30 AM.");
+          ? "⚠️ Hinweis für Neukunden (Zahlung bei Übergabe): Bis 12 kg am Sammelpunkt oder im 20-km-Kerngebiet (größere Mengen sowie Sammeltouren WEST/OST nach individueller Abstimmung) nach kurzer Telegram/WhatsApp-Rückbestätigung („OK“) am Montagvormittag bis 11:30 Uhr."
+          : "⚠️ Note for New Customers (Pay on Handover): Up to 12 kg at meeting points or within the 20 km core area (larger orders and WEST/EAST group tours upon brief review) after a quick Telegram/WhatsApp confirmation ('OK') on Monday morning by 11:30 AM.");
       }
       if (info.length > 0) {
         pWarn.style.display = "block";
@@ -594,7 +594,7 @@ wBox.style.display = "none";
         + (sCst.value === "new" ? "- Neukunden / New Customers: Kurze Messenger-Bestätigung ('OK') am Montag bis 11:30 Uhr erforderlich.\n" : "")
         + (sZn.value === "other" ? "- Sonstiger Ort / Other Location: Lieferkosten werden vorab per Messenger anhand Standort-Pin geprüft.\n" : "")
         + "- Kühlkette / Cold Chain: Folie vor dem Auftauen entfernen, im Kühlschrank auftauen & innerhalb 48h verbrauchen.\n";
-      var bd = "ALGARVE RAW & PAW - Bestellübersicht / Order Summary\n----------------------------------------\nQuelle / Source: " + srcTag + "\nName: " + iNm.value.trim() + "\nMessenger (" + sCh.value + "): " + iPh.value.trim() + "\nE-Mail: " + iEm.value.trim() + "\nAdresse/Stellplatz: " + iAd.value.trim() + twnInfo + "\nStatus: " + sCst.options[sCst.selectedIndex].text + "\nZahlungsart: " + sPay.options[sPay.selectedIndex].text + "\nLieferung/Abholung: " + sZn.options[sZn.selectedIndex].text + "\n\nSorten / Varieties:\n- RAW Huhn + Pute: " + qty.hp + " kg\n- RAW Mix (Huhn+Pute+Fisch): " + qty.mix + " kg\n- RAW Rind pur: " + qty.beef + " kg\n- BARF Komplett-Menü: " + qty.barf + " kg\n\nGesamtgewicht / Total Weight: " + vKg.textContent + "\nGesamtbetrag / Total: " + vTt.textContent + notes;
+            var bd = "ALGARVE RAW & PAW - Bestellübersicht / Order Summary\n----------------------------------------\nQuelle / Source: " + srcTag + "\nName: " + iNm.value.trim() + "\nMessenger (" + sCh.value + "): " + iPh.value.trim() + "\nE-Mail: " + iEm.value.trim() + "\nAdresse/Stellplatz: " + iAd.value.trim() + twnInfo + "\nStatus: " + sCst.options[sCst.selectedIndex].text + "\nZahlungsart: " + sPay.options[sPay.selectedIndex].text + "\nLieferung/Abholung: " + sZn.options[sZn.selectedIndex].text + "\n\nSorten / Varieties:\n- RAW Huhn + Pute: " + qty.hp + " kg\n- RAW Mix (Huhn+Pute+Fisch): " + qty.mix + " kg\n- RAW Rind pur: " + qty.beef + " kg\n- BARF Komplett-Menü: " + qty.barf + " kg\n\nGesamtgewicht / Total Weight: " + vKg.textContent + "\nWarenwert / Products: " + vGd.textContent + "\nLieferpauschale / Delivery: " + vSh.textContent + "\nGesamtbetrag / Total: " + vTt.textContent + notes;
       var emTo = "arp.nutrition" + "@" + "gmail." + "com";
       window.location.href = "mail" + "to:" + emTo + "?subject=" + encodeURIComponent(sb) + "&body=" + encodeURIComponent(bd);
     };
