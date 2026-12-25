@@ -545,8 +545,8 @@ wBox.style.display = "none";
       var z = sZn.value, sh = 0; zNote.style.display = "none";
       if (z === "z1a") { sh = (kg >= 12) ? 0 : (kg > 0 ? 4.9 : 0); zNote.style.display = "block"; zNote.textContent = (lang === "de") ? "Zone 1A (bis 10 km ab Rennstrecke Portimão): Ab 12 kg kostenlos, unter 12 kg: 4,90 €." : "Zone 1A (up to 10 km from Portimão Racetrack): Free from 12 kg+, under 12 kg: €4.90."; }
       else if (z === "z1b") { sh = (kg >= 12) ? 0 : (kg > 0 ? 7.9 : 0); zNote.style.display = "block"; zNote.textContent = (lang === "de") ? "Zone 1B (10–20 km ab Rennstrecke Portimão): Ab 12 kg kostenlos, unter 12 kg: 7,90 €." : "Zone 1B (10–20 km from Portimão Racetrack): Free from 12 kg+, under 12 kg: €7.90."; }
-      else if (z === "west") { sh = (kg >= 25) ? 0 : (kg >= 12 ? 9.9 : 0); zNote.style.display = "block"; zNote.textContent = (lang === "de") ? ((kg < 12) ? "⚠️ Sammeltour WEST (Mittwoch): Haustürlieferung erst ab 12 kg (12–24 kg: 9,90 €, ab 25 kg gratis). Unter 12 kg bitte Abholung wählen." : "Sammeltour WEST (Mittwoch, ab 35 kg Gesamttour): Terminbestätigung erfolgt Montag nach 12:00 Uhr.") : ((kg < 12) ? "⚠️ Group Tour WEST (Wednesday): Doorstep delivery from 12 kg+ (12–24 kg: €9.90, 25 kg+: free). Under 12 kg please select pickup." : "Group Tour WEST (Wednesday, from 35 kg tour volume): Confirmation sent Monday after 12:00 PM."); }
-      else if (z === "east") { sh = (kg >= 25) ? 0 : (kg >= 12 ? 9.9 : 0); zNote.style.display = "block"; zNote.textContent = (lang === "de") ? ((kg < 12) ? "⚠️ Sammeltour OST (Donnerstag): Haustürlieferung erst ab 12 kg (12–24 kg: 9,90 €, ab 25 kg gratis). Unter 12 kg bitte Abholung wählen." : "Sammeltour OST (Donnerstag, ab 40 kg Gesamttour): Terminbestätigung erfolgt Montag nach 12:00 Uhr.") : ((kg < 12) ? "⚠️ Group Tour EAST (Thursday): Doorstep delivery from 12 kg+ (12–24 kg: €9.90, 25 kg+: free). Under 12 kg please select pickup." : "Group Tour EAST (Thursday, from 40 kg tour volume): Confirmation sent Monday after 12:00 PM."); }
+            else if (z === "west") { sh = (kg >= 25) ? 0 : 9.9; zNote.style.display = "block"; zNote.textContent = (lang === "de") ? ((kg < 12) ? "⚠️ Sammeltour WEST (Mittwoch): Haustürlieferung erst ab 12 kg (12–24 kg: 9,90 €, ab 25 kg gratis). Unter 12 kg bitte Abholung wählen." : "Sammeltour WEST (Mittwoch, ab 35 kg Gesamttour): Terminbestätigung erfolgt Montag nach 12:00 Uhr.") : ((kg < 12) ? "⚠️ Group Tour WEST (Wednesday): Doorstep delivery from 12 kg+ (12–24 kg: €9.90, 25 kg+: free). Under 12 kg please select pickup." : "Group Tour WEST (Wednesday, from 35 kg tour volume): Confirmation sent Monday after 12:00 PM."); }
+      else if (z === "east") { sh = (kg >= 25) ? 0 : 9.9; zNote.style.display = "block"; zNote.textContent = (lang === "de") ? ((kg < 12) ? "⚠️ Sammeltour OST (Donnerstag): Haustürlieferung erst ab 12 kg (12–24 kg: 9,90 €, ab 25 kg gratis). Unter 12 kg bitte Abholung wählen." : "Sammeltour OST (Donnerstag, ab 40 kg Gesamttour): Terminbestätigung erfolgt Montag nach 12:00 Uhr.") : ((kg < 12) ? "⚠️ Group Tour EAST (Thursday): Doorstep delivery from 12 kg+ (12–24 kg: €9.90, 25 kg+: free). Under 12 kg please select pickup." : "Group Tour EAST (Thursday, from 40 kg tour volume): Confirmation sent Monday after 12:00 PM."); }
       else if (z === "other") {
         sh = 0;
         zNote.style.display = "block";
@@ -556,8 +556,13 @@ wBox.style.display = "none";
       }
       vKg.textContent = kg + " kg" + (kg >= 12 ? ((lang === "de") ? " (-0,40 €/kg Rabatt aktiv!)" : " (-€0.40/kg discount active!)") : "");
       vGd.textContent = gd.toFixed(2).replace(".", ",") + " €";
-      vSh.textContent = (z === "other") ? ((lang === "de") ? "nach Prüfung" : "TBD") : (sh.toFixed(2).replace(".", ",") + " €");
-      vTt.textContent = (gd + sh).toFixed(2).replace(".", ",") + " €" + ((z === "other") ? ((lang === "de") ? " (+ ggf. Lieferung)" : " (+ est. delivery)") : "");
+      var tourBlocked = (z === "west" || z === "east") && kg < 12;
+      vSh.textContent = (z === "other")
+        ? ((lang === "de") ? "nach Prüfung" : "TBD")
+        : (tourBlocked ? ((lang === "de") ? "erst ab 12 kg" : "from 12 kg+") : (sh.toFixed(2).replace(".", ",") + " €"));
+      vTt.textContent = (gd + (tourBlocked ? 0 : sh)).toFixed(2).replace(".", ",") + " €"
+        + ((z === "other") ? ((lang === "de") ? " (+ ggf. Lieferung)" : " (+ est. delivery)") : "")
+        + (tourBlocked ? ((lang === "de") ? " (Lieferung ab 12 kg)" : " (delivery from 12 kg+)") : "");
 
       var pm = sPay.value, nw = (sCst.value === "new");
       var info = [];
